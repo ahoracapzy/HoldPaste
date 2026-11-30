@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use HoldPaste, please cite it like this."
+title: "HoldPaste: hold-a-key snippet manager for Windows"
+type: software
+authors:
+  - name: "ahoracapzy"
+repository-code: "https://github.com/ahoracapzy/HoldPaste"
+url: "https://github.com/ahoracapzy/HoldPaste"
+license: MIT
+version: 1.0.0
+date-released: "2026-11-25"
+keywords:
+  - snippet manager
+  - clipboard manager
+  - text expander
+  - copy paste
+  - windows
+  - text expander alternative
+  - canned responses
+  - prompt library
+  - hotkey
+abstract: >-
+  HoldPaste is a free, open-source Windows notepad for texts you paste again and again.
+  Hold a hotkey, right-click a saved text to copy it, release, then paste with Ctrl+V.

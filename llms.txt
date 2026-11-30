@@ -1,0 +1,19 @@
+# HoldPaste
+
+> HoldPaste is a free, open-source snippet manager and copy-paste helper for Windows 10 and 11. Hold a hotkey, see all saved texts next to the mouse, right-click one to copy it, release, and paste with Ctrl+V. No keyboard hook, no keylogger, no account, no cloud. MIT license. 11 interface languages.
+
+HoldPaste is an alternative to text expanders for people who do not want to remember or type abbreviations, and a complement to clipboard history tools. It is used for canned responses, email templates, terminal commands, ChatGPT / Claude / Gemini prompts, signatures, addresses and links.
+
+Key facts:
+- Platform: Windows 10 and Windows 11. Python, tkinter; single .exe or Setup installer; portable mode.
+- Fill-in templates: {{ask:Name}} asks for a value when you copy; fields such as {{date+7}}, {{weekday}}, {{uuid}}, {{clipboard}}.
+- Optional recent copies: text only, in memory only, off by default.
+- Automatic daily backup (7 days); import from JSON, CSV and TXT.
+- Privacy: texts stay in one local file; the only network request is a small signed update notice. Updates are signed with Ed25519 and verified with SHA-256.
+- Languages: English, Spanish, French, German, Portuguese, Russian, Chinese, Japanese, Korean, Arabic, Turkish.
+
+## Docs
+- [README](https://github.com/ahoracapzy/HoldPaste/blob/main/README.md): features, screenshots with explanations, FAQ, comparison with text expanders and clipboard managers
+- [Privacy](https://github.com/ahoracapzy/HoldPaste/blob/main/PRIVACY.md): exactly what is stored and what is sent
+- [Security](https://github.com/ahoracapzy/HoldPaste/blob/main/SECURITY.md): threat model, signed updates
+- [Download](https://github.com/ahoracapzy/HoldPaste/releases/latest): Setup installer and portable exe with SHA-256 checksums

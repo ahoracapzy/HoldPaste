@@ -1,0 +1,24 @@
+# /etc/nginx/sites-available/holdpaste  (then run certbot, see README.md)
+server {
+    listen 80;
+    listen [::]:80;
+    server_name updates.nettfreedaily.xyz;
+
+    root /var/www/holdpaste-site;
+    access_log off;                     # no visitor log, as PRIVACY.md promises
+    server_tokens off;
+
+    location = /holdpaste/update.json {
+        default_type application/json;
+        add_header Cache-Control "no-cache" always;
+    }
+
+    location /holdpaste/ {
+        autoindex off;
+        try_files $uri =404;
+    }
+
+    location / {
+        return 404;
+    }
+}
