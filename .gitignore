@@ -1,0 +1,19 @@
+# secrets: NEVER commit the update signing key
+*.key
+holdpaste-update-private.key
+
+# build output
+build/
+dist/
+*.spec
+version_info.txt
+holdpaste.ico
+site/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.mypy_cache/
+.mypy_cache/
