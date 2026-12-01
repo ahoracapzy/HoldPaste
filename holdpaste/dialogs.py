@@ -234,10 +234,10 @@ class UpdateButtons:
         self.status = tk.Label(parent, text="", fg=theme.MUTED, bg=bg, font=theme.fonts(parent)["small"],
                                wraplength=430, justify="left", anchor="w")
 
-    def populate(self, row: tk.Misc) -> None:
+    def populate(self, row: tk.Misc, compact: bool = False) -> None:
         link = self.notice.url
         if self.app.can_self_update(self.notice):
-            if link:
+            if link and not compact:
                 theme.button(row, T("download"), lambda: self.app.open_link(link)).pack(side="left", padx=(0, 8))
             self.now_btn = theme.button(row, T("update_now"), self.start, "primary")
             self.now_btn.pack(side="left")

@@ -8,7 +8,9 @@ import sys, os, tempfile, traceback
 from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 tmp = tempfile.mkdtemp()
-os.environ["XDG_CONFIG_HOME"] = tmp
+# every way the app could find its data folder points to the throw-away folder (on Windows too!)
+for _name in ("HOLDPASTE_DATA_DIR", "XDG_CONFIG_HOME", "APPDATA", "LOCALAPPDATA"):
+    os.environ[_name] = tmp
 tk = mock.MagicMock()
 class Var:
     def __init__(self, master=None, value="", **kw): self.v = value

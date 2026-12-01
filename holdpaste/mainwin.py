@@ -241,7 +241,10 @@ class MainWindow:
         self.win = tk.Toplevel(app.root)
         self.win.title(config.APP_NAME)
         self.win.configure(bg=theme.BG)
-        self.win.geometry("680x740")
+        screen_w, screen_h = self.win.winfo_screenwidth(), self.win.winfo_screenheight()
+        width = max(700, min(900, int(screen_w * 0.5)))          # roomy on first start, never bigger than the screen
+        height = max(640, min(860, int(screen_h * 0.8)))
+        self.win.geometry(f"{min(width, screen_w - 40)}x{min(height, screen_h - 80)}")
         self.win.minsize(580, 460)
         self.win.protocol("WM_DELETE_WINDOW", self.close)
         if app.icon_image is not None:
@@ -512,7 +515,7 @@ class MainWindow:
         row.pack(side="right")
         theme.button(row, T("details"), lambda: UpdateDialog(self.win, self.app, notice, self.app.deadline_text())
                      ).pack(side="left", padx=(0, 8))
-        buttons.populate(row)
+        buttons.populate(row, compact=True)          # the banner keeps two buttons; the box has all three
         buttons.status.pack(fill="x", padx=22, pady=(0, 8))
 
     def _show_update_status(self, text: Optional[str] = None, color: str = theme.MUTED) -> None:
@@ -801,7 +804,7 @@ class SettingsDialog:
         for child in list(self.upd_actions.winfo_children()) + list(self.upd_extra.winfo_children()):
             child.destroy()
         last = self.app.last_check_text()
-        self.upd_last.configure(text=T("upd_last", when=last) if last else T("upd_never"))
+        self.upd_last.configure(text=T("upd_last", when=last) if last else "")
         if notice is None:
             self.upd_title.configure(text=T("upd_status_ok") if last else T("upd_never"), fg=theme.TEXT)
             return

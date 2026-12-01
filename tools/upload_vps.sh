@@ -4,7 +4,7 @@
 #     HP_SSH=hpdeploy@YOUR.VPS.IP HP_DIR=/var/www/holdpaste-site/holdpaste bash tools/upload_vps.sh
 #
 # HP_SSH  = the SSH login of your server (user@address)
-# HP_DIR  = the folder on the server that is served at https://updates.nettfreedaily.xyz/holdpaste/
+# HP_DIR  = the folder on the server that is served at https://holdpaste.nettfreedaily.xyz/holdpaste/
 # HP_PORT = SSH port if it is not 22 (optional)
 # HP_KEY  = path of a private SSH key file (optional)
 # The exe goes first and update.json last, so no user is ever told about a file that is not there yet.
@@ -30,4 +30,4 @@ scp "${SCP_OPTS[@]}" "$SITE/update.json" "$HP_SSH:$HP_DIR/update.json.tmp"
 ssh "${SSH_OPTS[@]}" "$HP_SSH" "cd '$HP_DIR' && mv -f update.json.tmp update.json && chmod 644 update.json HoldPaste-*.exe"
 
 echo
-echo "Done. Check it: curl -s https://updates.nettfreedaily.xyz/holdpaste/update.json"
+echo "Done. Check it: curl -s https://holdpaste.nettfreedaily.xyz/holdpaste/update.json"

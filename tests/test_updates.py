@@ -15,7 +15,7 @@ from holdpaste import config, selfupdate, updater  # noqa: E402
 from holdpaste.store import Store  # noqa: E402
 
 PUBLISHED = datetime(2026, 11, 10, 12, 0, tzinfo=timezone.utc)
-GOOD_URL = "https://updates.nettfreedaily.xyz/holdpaste/HoldPaste-1.1.0.exe"
+GOOD_URL = "https://holdpaste.nettfreedaily.xyz/holdpaste/HoldPaste-1.1.0.exe"
 
 
 def raw(**extra):
@@ -46,7 +46,7 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(updater.parse_notice(raw(download=GOOD_URL)).download, "")
         self.assertEqual(updater.parse_notice(raw(download=GOOD_URL, sha256="xyz")).download, "")
         self.assertEqual(updater.parse_notice(raw(download="https://evil.example/a.exe", sha256=digest)).download, "")
-        self.assertEqual(updater.parse_notice(raw(download="http://updates.nettfreedaily.xyz/a.exe", sha256=digest)).download, "")
+        self.assertEqual(updater.parse_notice(raw(download="http://holdpaste.nettfreedaily.xyz/a.exe", sha256=digest)).download, "")
 
     def test_defaults_and_limits(self):
         n = updater.parse_notice(raw())

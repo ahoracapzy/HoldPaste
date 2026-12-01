@@ -7,7 +7,7 @@ VERSION = "1.0.0"
 # The first address is your own server; the second is the project's GitHub repository, so updates
 # can also be published with nothing but a `git push` (see docs/RELEASING.md). Each notice is signed,
 # so it does not matter which of the two a notice came from.
-UPDATE_SERVER = "https://updates.nettfreedaily.xyz/"      # your own server (change it with tools/set_server.py)
+UPDATE_SERVER = "https://holdpaste.nettfreedaily.xyz/"      # your own server (change it with tools/set_server.py)
 UPDATE_FOLDER = "holdpaste"                                # the folder on it that holds update.json
 UPDATE_URLS = (
     f"{UPDATE_SERVER}{UPDATE_FOLDER}/update.json",

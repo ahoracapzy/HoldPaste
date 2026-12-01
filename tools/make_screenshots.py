@@ -73,6 +73,9 @@ def find(root, cls, text=None, contains=None, nth=0):
 
 
 # ---------------------------------------------------------------- photographing
+LEAVES = {"Button", "Label", "Checkbutton", "Entry", "Spinbox", "TCombobox", "Text", "Radiobutton"}
+
+
 def frame_bounds(win, framed=True):
     """Screen rectangle of a window, including its title bar but not its shadow."""
     import ctypes
@@ -117,8 +120,13 @@ def shoot(app, name, win, marks, framed=True):
         if x < -2 or y < -2 or x + w > picture.width + 2 or y + h > picture.height + 2:
             raise ValueError(f"marker {number} is outside the window")
         boxes.append((number, (max(0, x), max(0, y), w, h)))
+    obstacles = []
+    for widget in walk(win):
+        if widget.winfo_class() in LEAVES and widget.winfo_viewable():
+            obstacles.append((widget.winfo_rootx() - left, widget.winfo_rooty() - top,
+                              widget.winfo_width(), widget.winfo_height()))
     OUT.mkdir(parents=True, exist_ok=True)
-    result = annotate(picture, boxes) if boxes else picture
+    result = annotate(picture, boxes, obstacles=obstacles) if boxes else picture
     result.save(OUT / f"{name}.png", optimize=True)
     print(f"  saved  docs/images/{name}.png  ({len(boxes)} markers)")
 
@@ -160,6 +168,7 @@ def demo_data(app):
     first = store.snippets_all[0]["id"]
     for _ in range(14):
         store.record_copy(first, 900)
+    return work
 
 
 def run() -> int:
@@ -167,7 +176,7 @@ def run() -> int:
     app = appmod.App()
     app.set_autostart = lambda enabled: None
     app.root.report_callback_exception = lambda *exc: failures.append("callback error")
-    demo_data(app)
+    work_group = demo_data(app)
     width, height = app.root.winfo_screenwidth(), app.root.winfo_screenheight()
     if height < 860 or width < 1100:
         print(f"Your screen is {width}x{height}; at least 1100x860 gives the best pictures.")
@@ -201,12 +210,15 @@ def run() -> int:
 
     # 2. the panel -------------------------------------------------------------------
     def shot_panel():
+        previous = app.store.active_group
+        app.store.active_group = work_group      # a short list, so "recent copies" fits under it
         app.panel.show()
         settle(app, 0.7)
         panel = app.panel
         cards = [card for _snippet, card in panel._cards]
         recent_title = find(panel.inner, "Label", T("recent_title"))
-        recent_card = [w for w in panel.inner.winfo_children() if w.winfo_class() == "Frame"][-1]
+        frames = [w for w in panel.inner.winfo_children() if w.winfo_class() == "Frame"]
+        recent_card = frames[len(cards)]         # the first recent copy, right under its title
         number = find(cards[0], "Label", "1")
         marks = [(1, cards[0]), (2, number), (3, recent_title), (4, recent_card), (5, panel.footer)]
         shoot(app, "02-panel", panel.win, marks, framed=False)
@@ -214,6 +226,7 @@ def run() -> int:
         settle(app, 0.25)
         shoot(app, "03-panel-copied", panel.win, [(1, cards[1]), (2, panel.footer)], framed=False)
         panel.hide()
+        app.store.active_group = previous
     attempt("02-panel", shot_panel)
 
     # 3. the fill-in question box ----------------------------------------------------
@@ -240,9 +253,9 @@ def run() -> int:
         shoot(app, "05-recent-copies", win, [
             (1, find(win, "Label", T("recent_note"))),
             (2, find(win, "Label", contains="pricing")),
-            (3, find(win, "Button", T("copy"))),
-            (4, find(win, "Button", T("recent_save"))),
-            (5, find(win, "Button", "✕")),
+            (3, find(win, "Button", T("copy"))),                       # one button per row, so the
+            (4, find(win, "Button", T("recent_save"), nth=1)),         # arrows never point at the same spot
+            (5, find(win, "Button", "✕", nth=2)),
             (6, find(win, "Button", T("recent_clear"))),
         ])
         app.recent_window.close()
@@ -317,6 +330,7 @@ def run() -> int:
         raise_window(app, main.win, 50, 20)
         settle(app, 0.5)
         shoot(app, "13-update-banner", main.win, [(1, main.banner), (2, main.check_btn)])
+        app.can_self_update = lambda _notice: True      # the released exe offers it; a source run does not
         box = dialogs.UpdateDialog(main.win, app, notice, "")
         raise_window(app, box.win, 450, 200)
         shoot(app, "14-update-box", box.win, [

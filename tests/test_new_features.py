@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import urllib.error
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -303,6 +304,11 @@ class RequiredFlagTests(unittest.TestCase):
 class FetchAnyTests(unittest.TestCase):
     URLS = ("https://a.example/update.json", "https://b.example/update.json")
 
+    def setUp(self):
+        patcher = mock.patch.object(config, "UPDATE_PUBLIC_KEY", "")      # these notices are unsigned
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def opener(self, table):
         def _open(request, timeout=0):
             value = table[request.full_url]
@@ -358,6 +364,9 @@ class PublishToolTests(unittest.TestCase):
         self.assertFalse(updater.verify_notice(data, public))
 
     def test_optional_notice_is_explicit(self):
+        patcher = mock.patch.object(config, "UPDATE_PUBLIC_KEY", "")
+        patcher.start()
+        self.addCleanup(patcher.stop)
         data = self.tool.build_notice("1.1.0", "a" * 64, None, required=False)
         self.assertIs(data["required"], False)
 

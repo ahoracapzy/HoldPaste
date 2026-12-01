@@ -61,6 +61,9 @@ def portable() -> bool:
 
 
 def data_dir() -> Path:
+    override = os.environ.get("HOLDPASTE_DATA_DIR")       # used by the tests, so they can never touch real data
+    if override:
+        return Path(override)
     if portable():
         return app_dir() / "HoldPasteData"
     if sys.platform.startswith("win"):

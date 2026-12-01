@@ -105,3 +105,10 @@ class DiagnosticsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DataFolderOverrideTests(unittest.TestCase):
+    def test_env_override_wins_over_everything(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.dict(os.environ, {"HOLDPASTE_DATA_DIR": tmp}):
+                self.assertEqual(store_module.data_dir(), Path(tmp))
