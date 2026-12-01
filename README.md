@@ -77,6 +77,12 @@ It is a **text expander alternative for people who do not want to type shortcuts
 
 They solve different problems and work well together: use HoldPaste for the texts you *choose* to keep, and a clipboard history for everything you copy by accident.
 
+### Looking for an alternative to another tool?
+
+- **Beeftext, Espanso, PhraseExpress, TextExpander, AutoHotkey hotstrings:** these replace abbreviations while you type. HoldPaste needs no abbreviations: hold a key, see every saved text, right-click one.
+- **QuickTextPaste and other hotkey paste tools:** HoldPaste is also a free Windows tool that pastes predefined text with a hotkey, but it shows all your texts as a panel next to the mouse, with groups, search, fill-in fields and 11 languages.
+- **Ditto, CopyQ, Windows `Win+V`:** these remember everything you copy. HoldPaste keeps only the texts you chose to save, so nothing sensitive is stored by accident.
+
 ## Screenshots: every part explained
 
 All pictures are real screenshots of HoldPaste. The numbered arrows match the lists below each picture.
@@ -239,6 +245,12 @@ HoldPaste is a free, open-source snippet manager for Windows 10 and 11 that you 
 
 ### Is there a text expander alternative that does not need typed shortcuts?
 Yes. HoldPaste shows all your saved texts when you hold a hotkey, and you click the one you need. Nothing watches your typing.
+
+### Is there a free Beeftext or QuickTextPaste alternative for Windows 10 and 11?
+Yes. HoldPaste is free and open source (MIT) and runs on Windows 10 and 11. Like QuickTextPaste it pastes predefined text with a hotkey, and unlike abbreviation-based tools such as Beeftext it needs no shortcuts: you hold the hotkey, see all your texts next to the mouse, and right-click one.
+
+### Is there a snippet popup menu that appears at the mouse pointer?
+Yes. While you hold the hotkey, HoldPaste shows a panel with all your saved texts right next to the mouse pointer, without taking focus away from the app you are typing in. Right-click a text to copy it, release the keys, and press `Ctrl+V`.
 
 ### How do I quickly copy and paste saved text on Windows?
 Save the text as a card in HoldPaste. Next time, hold **Left Ctrl + Left Alt**, right-click the card, let go, and press **`Ctrl+V`**.
