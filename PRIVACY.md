@@ -16,7 +16,7 @@ HoldPaste is built so that **your texts never leave your computer**. This page s
 ## What is sent over the network
 
 One kind of request, every few hours while the program runs: a plain `GET` of the small signed file `update.json` from
-**`https://updates.nettfreedaily.xyz/holdpaste/update.json`** (the project's own server) and, as a fallback, from the project's
+**`https://holdpaste.nettfreedaily.xyz/holdpaste/update.json`** (the project's own server) and, as a fallback, from the project's
 repository on GitHub (`raw.githubusercontent.com`).
 
 - It contains no texts, no settings, no account, no identifier and no cookie. The `User-Agent` says `HoldPaste/<version>`.

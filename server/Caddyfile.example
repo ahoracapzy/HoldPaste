@@ -1,6 +1,6 @@
 # Add to your Caddyfile, then: sudo systemctl reload caddy   (HTTPS certificates are automatic)
 # Caddy writes no access log unless you add a `log` block, so leave it out.
-updates.nettfreedaily.xyz {
+holdpaste.nettfreedaily.xyz {
     root * /var/www/holdpaste-site
     @notice path /holdpaste/update.json
     header @notice Cache-Control "no-cache"

@@ -1,0 +1,7 @@
+title: HoldPaste
+description: Free snippet manager and text expander alternative for Windows. Hold a key, see all your saved texts, right-click to copy, release, paste. Open source, no keylogger, 11 languages.
+theme: jekyll-theme-minimal
+lang: en
+url: https://ahoracapzy.github.io
+baseurl: /HoldPaste
+show_downloads: false

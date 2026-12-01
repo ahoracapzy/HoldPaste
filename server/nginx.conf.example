@@ -1,24 +1,39 @@
-# /etc/nginx/sites-available/holdpaste  (then run certbot, see README.md)
+# /etc/nginx/conf.d/holdpaste-updates.conf
+# Its own name (holdpaste.nettfreedaily.xyz) and its own folder, so it never touches another site.
+# Step 1 of server/README.md uses only the first block; step 3 swaps in the whole file.
 server {
     listen 80;
     listen [::]:80;
-    server_name updates.nettfreedaily.xyz;
+    server_name holdpaste.nettfreedaily.xyz;
+    root /var/www/holdpaste-site;
+    access_log off;
+    location ^~ /.well-known/acme-challenge/ { default_type "text/plain"; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name holdpaste.nettfreedaily.xyz;
+
+    ssl_certificate     /etc/letsencrypt/live/holdpaste.nettfreedaily.xyz/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/holdpaste.nettfreedaily.xyz/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
 
     root /var/www/holdpaste-site;
     access_log off;                     # no visitor log, as PRIVACY.md promises
     server_tokens off;
+    autoindex off;
+    add_header X-Content-Type-Options nosniff always;
 
     location = /holdpaste/update.json {
         default_type application/json;
-        add_header Cache-Control "no-cache" always;
+        add_header Cache-Control "no-store, max-age=0" always;
+        add_header X-Content-Type-Options nosniff always;
     }
-
     location /holdpaste/ {
-        autoindex off;
+        limit_except GET HEAD { deny all; }
         try_files $uri =404;
     }
-
-    location / {
-        return 404;
-    }
+    location / { return 404; }
 }

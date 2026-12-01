@@ -3,7 +3,7 @@
 HoldPaste asks one small file, `update.json`, whether a newer version exists. It looks in two places, in this order
 (`UPDATE_URLS` in `holdpaste/config.py`):
 
-1. **Your own server (VPS)**: `https://updates.nettfreedaily.xyz/holdpaste/update.json`
+1. **Your own server (VPS)**: `https://holdpaste.nettfreedaily.xyz/holdpaste/update.json`
 2. **GitHub** (a fallback): `update/update.json` in the repository, read through `raw.githubusercontent.com`
 
 Both carry the same **signed** notice. If GitHub ever disappears, the server alone keeps working, and the other way round.
@@ -30,21 +30,40 @@ It creates `holdpaste-update-private.key` and writes the public key into `holdpa
 
 ### 2. The web server (on the VPS, once)
 
-Point the DNS name `updates.nettfreedaily.xyz` to the VPS (an `A` record, DNS only). Then use **one** of these:
-
-**nginx** (most common). Copy [`nginx.conf.example`](nginx.conf.example) to `/etc/nginx/sites-available/holdpaste`, then:
+Give HoldPaste its **own name and own folder**, so nothing that already runs on the server is touched.
+In Cloudflare add an `A` record `holdpaste` pointing to the VPS, "DNS only" (grey cloud; the orange proxy would see the visitors' IP addresses).
+Then, as root on the VPS (nginx):
 
 ```
-sudo mkdir -p /var/www/holdpaste-site/holdpaste
-sudo ln -s /etc/nginx/sites-available/holdpaste /etc/nginx/sites-enabled/holdpaste
-sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d updates.nettfreedaily.xyz        # free HTTPS certificate
+# a copy of the nginx settings first, just in case
+cp -a /etc/nginx /root/nginx-backup-$(date +%F)
+
+mkdir -p /var/www/holdpaste-site/holdpaste
+
+# 1) only the port-80 block of nginx.conf.example, needed to get the certificate
+cat > /etc/nginx/conf.d/holdpaste-updates.conf <<'CONF'
+server {
+    listen 80;
+    listen [::]:80;
+    server_name holdpaste.nettfreedaily.xyz;
+    root /var/www/holdpaste-site;
+    access_log off;
+    location ^~ /.well-known/acme-challenge/ { default_type "text/plain"; }
+    location / { return 301 https://$host$request_uri; }
+}
+CONF
+nginx -t && systemctl reload nginx
+
+# 2) the certificate (certonly changes no nginx file)
+certbot certonly --webroot -w /var/www/holdpaste-site -d holdpaste.nettfreedaily.xyz
 ```
 
-**Caddy** (HTTPS is automatic): put [`Caddyfile.example`](Caddyfile.example) into your Caddyfile and `sudo systemctl reload caddy`.
+3) Copy the whole [`nginx.conf.example`](nginx.conf.example) over `/etc/nginx/conf.d/holdpaste-updates.conf`, then `nginx -t && systemctl reload nginx`.
+If `nginx -t` complains, nothing was reloaded: remove `holdpaste-updates.conf` and reload again, the other sites are unaffected.
 
-Both examples keep **no access logs**, as [`PRIVACY.md`](../PRIVACY.md) promises. Do not put Cloudflare's orange-cloud proxy in front of this
-name (it would see the visitors' IP addresses); DNS-only is fine.
+**Caddy** instead of nginx: put [`Caddyfile.example`](Caddyfile.example) into your Caddyfile and `sudo systemctl reload caddy` (HTTPS is automatic).
+
+Both examples keep **no access logs**, as [`PRIVACY.md`](../PRIVACY.md) promises.
 
 ### 3. A limited upload user (recommended instead of `root`)
 
@@ -82,7 +101,7 @@ cat ~/.ssh/holdpaste_deploy.pub
    ```
 
    If you made the separate key above, add `HP_KEY=~/.ssh/holdpaste_deploy` in front.
-5. Check: `curl -s https://updates.nettfreedaily.xyz/holdpaste/update.json`
+5. Check: `curl -s https://holdpaste.nettfreedaily.xyz/holdpaste/update.json`
 6. Optional, keeps the GitHub fallback current: `git add update && git commit -m "update notice" && git push`
 
 By default old versions pause 10 days after each user first sees the notice (counted per user, so not everyone on the same day). Add `--optional` in step 3 if an update should never pause anything.
