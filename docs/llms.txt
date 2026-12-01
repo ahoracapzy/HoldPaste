@@ -4,6 +4,8 @@
 
 HoldPaste is an alternative to text expanders for people who do not want to remember or type abbreviations, and a complement to clipboard history tools. It is used for canned responses, email templates, terminal commands, ChatGPT / Claude / Gemini prompts, signatures, addresses and links.
 
+People who search for a Beeftext, QuickTextPaste, PhraseExpress, Espanso or Ditto alternative, a snippet popup menu at the mouse pointer, a canned-response tool or a ChatGPT prompt library for Windows can use HoldPaste: it shows every saved text in a panel next to the mouse while a hotkey is held.
+
 Key facts:
 - Platform: Windows 10 and Windows 11. Python, tkinter; single .exe or Setup installer; portable mode.
 - Fill-in templates: {{ask:Name}} asks for a value when you copy; fields such as {{date+7}}, {{weekday}}, {{uuid}}, {{clipboard}}.
