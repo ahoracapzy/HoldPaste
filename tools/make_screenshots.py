@@ -128,7 +128,9 @@ def shoot(app, name, win, marks, framed=True):
     OUT.mkdir(parents=True, exist_ok=True)
     result = annotate(picture, boxes, obstacles=obstacles) if boxes else picture
     result.save(OUT / f"{name}.png", optimize=True)
-    print(f"  saved  docs/images/{name}.png  ({len(boxes)} markers)")
+    (OUT / "clean").mkdir(exist_ok=True)
+    picture.save(OUT / "clean" / f"{name}.png", optimize=True)  # same picture without arrows (website, social preview)
+    print(f"  saved  docs/images/{name}.png  ({len(boxes)} markers) and docs/images/clean/{name}.png")
 
 
 def attempt(name, fn):

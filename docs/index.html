@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoldPaste: free snippet manager and text expander alternative for Windows</title>
+<meta name="description" content="HoldPaste is a free, open-source snippet manager for Windows 10 and 11. Hold a hotkey, right-click a saved text, release, paste with Ctrl+V. No abbreviations, no keylogger, no account. 11 languages.">
+<link rel="canonical" href="https://ahoracapzy.github.io/HoldPaste/">
+<meta name="theme-color" content="#0f1420">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HoldPaste: hold a key, right-click, paste">
+<meta property="og:description" content="Free, open-source snippet manager for Windows. See all your saved texts next to the mouse, right-click one, paste with Ctrl+V. No keylogger, no account.">
+<meta property="og:url" content="https://ahoracapzy.github.io/HoldPaste/">
+<meta property="og:image" content="https://ahoracapzy.github.io/HoldPaste/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HoldPaste: hold a key, right-click, paste">
+<meta name="twitter:description" content="Free, open-source snippet manager for Windows. No keylogger, no account, 11 languages.">
+<meta name="twitter:image" content="https://ahoracapzy.github.io/HoldPaste/images/social-preview.png">
+<style>
+:root{--bg:#0f1420;--bg2:#161c2e;--card:#1b2338;--line:#2a3555;--text:#f2f5fb;--muted:#a3adc7;--accent:#7b93ff;--accent2:#98aaff;--ok:#5fd39a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent2)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,20,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
+nav .logo{font-weight:700;font-size:20px;color:var(--text);text-decoration:none;margin-right:auto}
+nav a.link{color:var(--muted);text-decoration:none;font-size:15px}
+nav a.link:hover{color:var(--text)}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:600;text-decoration:none;font-size:17px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:#0b1020;box-shadow:0 8px 28px rgba(123,147,255,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
+nav .btn{padding:8px 18px;font-size:15px}
+.hero{padding:72px 0 40px;background:radial-gradient(900px 420px at 80% 0,rgba(80,100,200,.30),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.08;margin:10px 0 18px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.lead{color:var(--muted);font-size:20px;margin:0 0 28px;max-width:34em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.facts{display:flex;gap:10px 18px;flex-wrap:wrap;color:var(--muted);font-size:15px;padding:0;margin:0;list-style:none}
+.facts li:before{content:"\2713";color:var(--ok);margin-right:7px;font-weight:700}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.stack{position:relative;padding-bottom:70px}
+.stack .back{width:92%;margin-left:auto}
+.stack .front{position:absolute;left:0;bottom:0;width:46%}
+section{padding:68px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 38px;max-width:42em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.step .num{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#0b1020;font-weight:800;display:grid;place-items:center}
+.step h3{margin:0;font-size:20px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+.step .pic{margin-top:auto;min-height:230px;display:grid;place-items:center;background:#11172a;border-radius:12px;overflow:hidden;padding:12px}
+.step .pic img{max-height:300px;width:auto;border-radius:10px}
+kbd{background:#0f1526;border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:6px 14px;font:600 22px/1 "Segoe UI",system-ui,sans-serif;color:var(--text)}
+.keys{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:22px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.card .ic{font-size:26px;margin-bottom:8px}
+code{background:#0f1526;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em;color:var(--accent2)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+figure .box{background:#11172a;border-radius:10px;display:grid;place-items:center;padding:12px;min-height:200px}
+figure img{max-height:420px;width:auto;border-radius:8px}
+figcaption{margin-top:12px;color:var(--muted);font-size:15.5px}
+figcaption b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#202a45;font-weight:600}
+td.me{color:var(--ok);font-weight:600}
+.tablewrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--accent);font-size:22px;line-height:1}
+details[open] summary:after{content:"\2212"}
+details p{margin:0 0 16px;color:var(--muted)}
+.final{text-align:center;background:radial-gradient(700px 300px at 50% 0,rgba(80,100,200,.30),transparent 70%)}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:15px}
+footer .langs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0}
+footer a{color:var(--muted)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr}nav a.link{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding-top:44px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "HoldPaste",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "1.0.0",
+      "description": "Free, open-source snippet manager and text expander alternative for Windows. Hold a hotkey, right-click a saved text to copy it, release and paste with Ctrl+V. No keylogger, no account, 11 languages.",
+      "url": "https://ahoracapzy.github.io/HoldPaste/",
+      "image": "https://ahoracapzy.github.io/HoldPaste/images/social-preview.png",
+      "downloadUrl": "https://github.com/ahoracapzy/HoldPaste/releases/latest",
+      "license": "https://github.com/ahoracapzy/HoldPaste/blob/main/LICENSE",
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "es", "fr", "de", "pt", "ru", "zh", "ja", "ko", "ar", "tr"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a good free snippet manager for Windows?",
+          "acceptedAnswer": { "@type": "Answer", "text": "HoldPaste is a free, open-source snippet manager for Windows 10 and 11 that you operate with one held hotkey and a right-click, with no abbreviations to learn." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is HoldPaste a keylogger?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. HoldPaste installs no keyboard hook and never receives what you type. It only asks Windows whether your chosen hotkey is held down." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free Beeftext or QuickTextPaste alternative for Windows?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. HoldPaste is free and open source (MIT). It pastes predefined text with a hotkey and shows all your texts next to the mouse, so there are no abbreviations to remember." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does HoldPaste send my texts anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Your texts stay in one local file on your computer. The only network request is a small signed update-notice file." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Windows show a blue SmartScreen box?",
+          "acceptedAnswer": { "@type": "Answer", "text": "SmartScreen warns about any new program that is not signed with a paid certificate. Compare the SHA-256 checksum on the release page, click More info, then Run anyway." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">HoldPaste</a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#screens">Screenshots</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="link" href="https://github.com/ahoracapzy/HoldPaste">GitHub</a>
+    <a class="btn primary" href="https://github.com/ahoracapzy/HoldPaste/releases/latest">Download</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Free &middot; Open source &middot; Windows 10 / 11</div>
+      <h1>Hold a key.<br>Right-click.<br><span>Paste.</span></h1>
+      <p class="lead">HoldPaste keeps the texts you paste again and again (replies, commands, AI prompts, signatures, templates) one hold away. No abbreviations to remember, no keylogger, no account.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/ahoracapzy/HoldPaste/releases/latest">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/ahoracapzy/HoldPaste">View on GitHub</a>
+      </div>
+      <ul class="facts">
+        <li>Free, MIT license</li>
+        <li>Installer or portable .exe</li>
+        <li>Signed updates</li>
+        <li>11 languages</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <img class="shot back" src="images/clean/01-main-window.png" alt="HoldPaste main window: saved snippets as cards with Copy buttons, groups and search">
+      <img class="shot front" src="images/clean/02-panel.png" alt="HoldPaste panel next to the mouse showing all saved texts while the hotkey is held">
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Three moves. That is all.</h2>
+    <p class="sub">No typing shortcuts, no searching a notes app. You see your texts, so you never have to remember them.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Hold the hotkey</h3>
+        <p>Hold <b>Left Ctrl + Left Alt</b> (or keys you choose) in any app. A panel with all your saved texts appears next to the mouse, and your cursor stays where it was.</p>
+        <div class="pic"><img src="images/clean/02-panel.png" alt="The HoldPaste panel with all saved texts" loading="lazy"></div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Right-click a text</h3>
+        <p>The text is copied and its card flashes green. Texts with fill-in fields ask for the missing details first.</p>
+        <div class="pic"><img src="images/clean/03-panel-copied.png" alt="A card turned green after it was copied" loading="lazy"></div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Let go and paste</h3>
+        <p>Release the keys, the panel hides, and you paste anywhere: a browser, terminal, chat app or editor.</p>
+        <div class="pic"><div class="keys"><kbd>Ctrl</kbd> + <kbd>V</kbd></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <h2>Made to stay out of your way</h2>
+    <p class="sub">Small, quick to start and quiet in the tray. Everything is on your computer.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">&#128065;</div><h3>No shortcuts to remember</h3><p>You see your texts and click one. Nothing watches your typing.</p></div>
+      <div class="card"><div class="ic">&#127919;</div><h3>Never steals focus</h3><p>The panel opens without leaving the app you are writing in.</p></div>
+      <div class="card"><div class="ic">&#9997;&#65039;</div><h3>Fill-in templates</h3><p><code>{{ask:Name}}</code> asks for a value when you copy. <code>{{date+7}}</code>, <code>{{weekday}}</code>, <code>{{uuid}}</code> and <code>{{clipboard}}</code> fill themselves in.</p></div>
+      <div class="card"><div class="ic">&#128274;</div><h3>Private by design</h3><p>No keyboard hook, no account, no ads, no cloud. Texts stay in one local file.</p></div>
+      <div class="card"><div class="ic">&#127918;</div><h3>Safe around games</h3><p>Choose programs, such as games or remote desktop, where the hotkey stays quiet.</p></div>
+      <div class="card"><div class="ic">&#128190;</div><h3>Backups and import</h3><p>Automatic daily backup. Import from JSON, CSV or plain text.</p></div>
+      <div class="card"><div class="ic">&#128230;</div><h3>Installer or portable</h3><p>A Setup with uninstaller, or one portable .exe for a USB stick.</p></div>
+      <div class="card"><div class="ic">&#127760;</div><h3>11 languages</h3><p>English, Espa&ntilde;ol, Fran&ccedil;ais, Deutsch, Portugu&ecirc;s, &#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;, &#20013;&#25991;, &#26085;&#26412;&#35486;, &#54620;&#44397;&#50612;, &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;, T&uuml;rk&ccedil;e.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="uses">
+  <div class="wrap">
+    <h2>What people keep in it</h2>
+    <p class="sub">Anything you would otherwise dig out of a notes app or retype.</p>
+    <div class="chips">
+      <span>Canned responses for customer support</span>
+      <span>Email templates</span>
+      <span>Terminal commands</span>
+      <span>ChatGPT, Claude and Gemini prompts</span>
+      <span>Signatures and addresses</span>
+      <span>Links and report templates</span>
+      <span>Standup and meeting notes</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="screens">
+  <div class="wrap">
+    <h2>A look inside</h2>
+    <p class="sub">Real screenshots of HoldPaste.</p>
+    <div class="gallery">
+      <figure><div class="box"><img src="images/clean/04-fill-in-box.png" alt="The fill-in box asking for a name and an order number" loading="lazy"></div><figcaption><b>Fill-in box.</b> Type the missing details once; the text is completed for you.</figcaption></figure>
+      <figure><div class="box"><img src="images/clean/05-recent-copies.png" alt="The optional recent copies list" loading="lazy"></div><figcaption><b>Recent copies (optional).</b> Text only, kept in memory only, off by default.</figcaption></figure>
+      <figure><div class="box"><img src="images/clean/06-settings-general.png" alt="General settings with the hotkey and language" loading="lazy"></div><figcaption><b>Your hotkey, your language.</b> Pick the keys and the interface language.</figcaption></figure>
+      <figure><div class="box"><img src="images/clean/07-settings-panel.png" alt="Panel settings: size, look and programs where the hotkey stays quiet" loading="lazy"></div><figcaption><b>Panel look and quiet programs.</b> Size, colors, and where the hotkey must not open.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>How it compares</h2>
+    <p class="sub">A different way to reuse text. It works well next to the tools below.</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th></th><th>HoldPaste</th><th>Text expanders<br><small>Beeftext, Espanso, PhraseExpress, TextExpander</small></th><th>Clipboard history<br><small>Win+V, Ditto, CopyQ</small></th></tr>
+        <tr><td>How you insert a text</td><td class="me">Hold a key, right-click, Ctrl+V</td><td>Type an abbreviation</td><td>Open history, pick</td></tr>
+        <tr><td>Watches your typing</td><td class="me">No</td><td>Yes, to find abbreviations</td><td>No</td></tr>
+        <tr><td>Things to remember</td><td class="me">One hotkey</td><td>Every abbreviation</td><td>Nothing</td></tr>
+        <tr><td>Stores</td><td class="me">Only texts you chose</td><td>Texts you chose</td><td>Everything you copy</td></tr>
+        <tr><td>Price</td><td class="me">Free, MIT open source</td><td>Free or paid</td><td>Free</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <p class="sub">The short answers. The full FAQ is in the <a href="https://github.com/ahoracapzy/HoldPaste#faq">README</a>.</p>
+    <details open><summary>What is a good free snippet manager for Windows?</summary><p>HoldPaste is a free, open-source snippet manager for Windows 10 and 11 that you operate with one held hotkey and a right-click, with no abbreviations to learn.</p></details>
+    <details><summary>Is it a keylogger?</summary><p>No. HoldPaste installs no keyboard hook and never receives what you type. It only asks Windows whether your chosen hotkey is held down. The source code is open for anyone to read.</p></details>
+    <details><summary>Is there a free Beeftext or QuickTextPaste alternative?</summary><p>Yes. HoldPaste is free and open source (MIT). It pastes predefined text with a hotkey and shows all your texts next to the mouse, so there are no abbreviations to remember.</p></details>
+    <details><summary>Does it send my texts anywhere?</summary><p>No. Your texts stay in one local file on your computer. The only network request is a small signed update-notice file.</p></details>
+    <details><summary>Why does Windows show a blue box?</summary><p>SmartScreen warns about any new program that is not signed with a paid certificate. Compare the SHA-256 checksum on the release page, click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Stop retyping. Start pasting.</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Free for Windows 10 and 11. Installer or portable, your choice.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/ahoracapzy/HoldPaste/releases/latest">Download HoldPaste</a>
+      <a class="btn ghost" href="https://github.com/ahoracapzy/HoldPaste">Source on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>HoldPaste is free software under the <a href="https://github.com/ahoracapzy/HoldPaste/blob/main/LICENSE">MIT license</a>. &middot; <a href="https://github.com/ahoracapzy/HoldPaste/blob/main/PRIVACY.md">Privacy</a> &middot; <a href="https://github.com/ahoracapzy/HoldPaste/blob/main/SECURITY.md">Security</a> &middot; <a href="https://github.com/ahoracapzy/HoldPaste/blob/main/CHANGELOG.md">Changelog</a></div>
+    <div class="langs">
+      <a href="https://github.com/ahoracapzy/HoldPaste#espa%C3%B1ol">Espa&ntilde;ol</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#fran%C3%A7ais">Fran&ccedil;ais</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#deutsch">Deutsch</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#portugu%C3%AAs">Portugu&ecirc;s</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#%E4%B8%AD%E6%96%87">&#20013;&#25991;</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#%E6%97%A5%E6%9C%AC%E8%AA%9E">&#26085;&#26412;&#35486;</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#%ED%95%9C%EA%B5%AD%EC%96%B4">&#54620;&#44397;&#50612;</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</a>
+      <a href="https://github.com/ahoracapzy/HoldPaste#t%C3%BCrk%C3%A7e">T&uuml;rk&ccedil;e</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

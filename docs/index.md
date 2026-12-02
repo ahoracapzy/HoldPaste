@@ -36,55 +36,6 @@ description: HoldPaste is a free open-source snippet manager and copy-paste note
 
 The full FAQ and a picture of every window are in the [README](https://github.com/ahoracapzy/HoldPaste#readme).
 
-**Looking for a Beeftext, QuickTextPaste, PhraseExpress or Espanso alternative?** HoldPaste pastes your saved texts with one held hotkey and needs no abbreviations. It also works as a snippet popup menu at the mouse pointer, a canned-response tool and a ChatGPT / Claude / Gemini prompt library.
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "HoldPaste",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "1.0.0",
-      "description": "Free, open-source snippet manager and text expander alternative for Windows. Hold a hotkey, right-click a saved text to copy it, release and paste with Ctrl+V. No keylogger, no account, 11 languages.",
-      "url": "https://ahoracapzy.github.io/HoldPaste/",
-      "downloadUrl": "https://github.com/ahoracapzy/HoldPaste/releases/latest",
-      "license": "https://github.com/ahoracapzy/HoldPaste/blob/main/LICENSE",
-      "isAccessibleForFree": true,
-      "inLanguage": ["en", "es", "fr", "de", "pt", "ru", "zh", "ja", "ko", "ar", "tr"],
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is a good free snippet manager for Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "HoldPaste is a free, open-source snippet manager for Windows 10 and 11 that you operate with one held hotkey and a right-click, with no abbreviations to learn." }
-        },
-        {
-          "@type": "Question",
-          "name": "Is HoldPaste a keylogger?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. HoldPaste installs no keyboard hook and never receives what you type. It only asks Windows whether your chosen hotkey is held down." }
-        },
-        {
-          "@type": "Question",
-          "name": "Is there a free Beeftext or QuickTextPaste alternative for Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. HoldPaste is free and open source (MIT). It pastes predefined text with a hotkey and shows all your texts next to the mouse, so there are no abbreviations to remember." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does HoldPaste send my texts anywhere?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Your texts stay in one local file on your computer. The only network request is a small signed update-notice file." }
-        }
-      ]
-    }
-  ]
-}
-</script>
-
 ## Other languages
 
 - **Español:** gestor de fragmentos de texto gratuito para Windows. Mantén una tecla, clic derecho en un texto y pega con Ctrl+V. [Más información](https://github.com/ahoracapzy/HoldPaste#español)

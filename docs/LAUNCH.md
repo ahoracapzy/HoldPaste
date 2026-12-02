@@ -11,8 +11,7 @@ Everything here is for the maintainer. Nothing in the app depends on it.
 **Website:** `https://ahoracapzy.github.io/HoldPaste/` (after enabling GitHub Pages: Settings, Pages, Deploy from branch `main`, folder `/docs`).
 
 **Topics** (add all that apply):
-GitHub allows 20. These are the 20 to use (name, description and topics weigh most in GitHub search):
-`snippet-manager` `snippets` `text-snippets` `text-expander` `clipboard-manager` `canned-responses` `email-templates` `text-templates` `copy-paste` `productivity` `windows` `windows-10` `windows-11` `hotkey` `prompt-manager` `chatgpt-prompts` `python` `tkinter` `open-source` `privacy`
+`snippet-manager` `text-snippets` `clipboard-manager` `text-expander` `canned-responses` `copy-paste` `productivity` `windows` `windows-10` `windows-11` `hotkey` `prompt-manager` `chatgpt-prompts` `python` `tkinter` `portable-app` `open-source` `privacy` `no-keylogger` `multilingual`
 
 **Social preview** (Settings, General, Social preview): upload a 1280x640 picture. A crop of `docs/images/02-panel.png` on a plain background works well.
 
@@ -31,7 +30,7 @@ Releases are indexed by search engines: keep the title literal (name + what it i
 ## 3. Where to list it (free, one time each, be honest in every description)
 
 - **winget** and **Scoop**: `python tools/make_packages.py` prepares the manifests (see that file's header).
-- **AlternativeTo** (many people search "X alternatives" there and on Google): add HoldPaste as a new app, category Text Expanders, platform Windows, license MIT, then mark it as an alternative to Beeftext, QuickTextPaste, PhraseExpress, Espanso, TextExpander, Simple Snippets - Text Library and Ditto. Use the one-line English description from section 4.
+- **AlternativeTo**: list it as an alternative to text expanders (TextExpander, PhraseExpress, Espanso) and clipboard managers (Ditto).
 - **Product Hunt**, **Hacker News (Show HN)**, **Reddit** (for example r/windows, r/software, r/productivity, r/sideproject): read each community's self-promotion rules first, say you made it, describe what it does, and answer questions. One post per community.
 - **Awesome lists** on GitHub for productivity or clipboard tools: send a pull request that follows the list's format.
 - **Downloads sites** (MajorGeeks, Softpedia, Neowin software): submit the portable exe; they run their own virus scans.

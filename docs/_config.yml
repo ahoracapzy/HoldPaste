@@ -5,3 +5,6 @@ lang: en
 url: https://ahoracapzy.github.io
 baseurl: /HoldPaste
 show_downloads: false
+exclude:
+  - LAUNCH.md
+  - RELEASING.md
