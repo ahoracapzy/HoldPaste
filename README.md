@@ -301,6 +301,8 @@ It must match the value in `HoldPaste.exe.sha256` (or `HoldPaste-Setup.exe.sha25
 
 The first time you run a new, small program, Windows may show **"Windows protected your PC"**. It appears for every download that is not signed with a paid certificate and not yet widely seen. It does not mean a virus was found. Click **More info**, then **Run anyway**, after checking the SHA-256 as shown above.
 
+Free code signing for open-source projects is being applied for; see the [code signing policy](CODE_SIGNING_POLICY.md).
+
 ## Build from source
 
 Requires Python 3.10+ on Windows. In Git Bash, from the project folder:
